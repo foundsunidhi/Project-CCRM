@@ -1,122 +1,342 @@
 # Campus Course & Records Manager (CCRM)
 
-A console-based Java SE application to manage Students, Courses, Enrollments, Grades, Transcripts, and File Utilities (import/export/backup). Built to demonstrate core Java language features, OOP pillars, Streams, NIO.2, Date/Time API, interfaces, abstract classes, nested classes, enums, lambdas, recursion, and design patterns (Singleton & Builder).
+A comprehensive console-based Java SE application designed to manage Students, Courses, Enrollments, Grades, Transcripts, and File Operations (import/export/backup). This project demonstrates core Java language features, OOP principles, modern APIs, and enterprise design patterns.
 
-## How to Run
-- Prerequisite: JDK 17+ installed and available on PATH
-- Compile:
-  - PowerShell:
-    - mkdir out
-    - javac -d out -encoding UTF-8 $(Get-ChildItem -Recurse src\main\java\*.java | ForEach-Object { $_.FullName })
-  - CMD:
-    - mkdir out
-    - for /R %f in (src\main\java\*.java) do @set files=%files% "%f"
-    - javac -d out -encoding UTF-8 %files%
-- Run:
-  - java -cp out edu.ccrm.cli.Main
+---
 
-## Minimum Demo Flow
-1. On start, AppConfig (Singleton) loads config and ensures folders (data/export/backup).
-2. CLI switch menu supports: Students, Courses, Enrollment/Grades, Import/Export, Backup & recursive size, Reports, Exit.
-3. Perform enrollments, record grades, print transcript (polymorphism, toString()).
-4. Export and Backup to timestamped folder (NIO.2 Path/Files.walk/copy).
-5. Program prints short platform note (Java SE vs ME vs EE).
+## Features
 
-## Project Structure (packages)
-- edu.ccrm.cli – menu and input loop
-- edu.ccrm.domain – Person (abstract), Student, Instructor, Course (Builder, nested/inner), Enrollment, Grade (enum), Semester (enum), Name (immutable), Transcript (Builder)
-- edu.ccrm.service – StudentService, CourseService, EnrollmentService, TranscriptService (+ in-memory impls)
-- edu.ccrm.io – ImportExportService (CSV), BackupService
-- edu.ccrm.util – Validators, Comparators (lambdas), Recursion utilities, Diamond default-method demo
-- edu.ccrm.config – AppConfig (Singleton), DataStore (Singleton)
+- **Student Management**: Add, update, list, and deactivate student records
+- **Course Management**: Create courses with builder pattern, manage course rosters
+- **Enrollment System**: Enroll students, record grades, calculate GPA
+- **Transcript Generation**: Generate comprehensive student transcripts
+- **Data Import/Export**: CSV-based data import and export functionality
+- **Backup System**: Automated backup with timestamped folders and recursive directory operations
+- **Reporting**: GPA distribution analysis and top student rankings
+
+---
+
+## Quick Start
+
+### Prerequisites
+- JDK 17 or higher installed and configured on PATH
+
+### Compilation
+
+**PowerShell:**
+```powershell
+mkdir out
+javac -d out -encoding UTF-8 $(Get-ChildItem -Recurse src\main\java\*.java | ForEach-Object { $_.FullName })
+```
+
+**Command Prompt:**
+```cmd
+mkdir out
+for /R %f in (src\main\java\*.java) do @set files=%files% "%f"
+javac -d out -encoding UTF-8 %files%
+```
+
+### Execution
+```bash
+java -cp out edu.ccrm.cli.Main
+```
+
+### Enable Assertions (Optional)
+```bash
+java -ea -cp out edu.ccrm.cli.Main
+```
+
+---
+
+## Application Workflow
+
+1. **Initialization**: AppConfig (Singleton) loads configuration and creates necessary directories (data/export/backup)
+2. **Menu Navigation**: Interactive CLI menu for all operations
+3. **Core Operations**:
+   - Manage students and courses
+   - Process enrollments and record grades
+   - Generate transcripts demonstrating polymorphism
+   - Export data to CSV format
+   - Create timestamped backups using NIO.2
+4. **Reporting**: View GPA distributions and top performers
+
+---
+
+## Project Architecture
+
+### Package Structure
+
+- **edu.ccrm.cli** – Command-line interface and user input handling
+- **edu.ccrm.domain** – Core domain models
+  - Person (abstract base class)
+  - Student, Instructor (inheritance)
+  - Course (Builder pattern with nested classes)
+  - Enrollment, Grade (enum), Semester (enum)
+  - Name (immutable value object)
+  - Transcript (Builder pattern)
+- **edu.ccrm.service** – Business logic layer with interface-based design
+  - StudentService, CourseService, EnrollmentService, TranscriptService
+  - In-memory implementations
+- **edu.ccrm.io** – File operations
+  - ImportExportService (CSV handling)
+  - BackupService (NIO.2 file operations)
+- **edu.ccrm.util** – Utility classes
+  - Validators
+  - Comparators (lambda expressions)
+  - RecursionUtils
+  - Diamond problem demonstration
+- **edu.ccrm.config** – Configuration management
+  - AppConfig (Singleton)
+  - DataStore (Singleton)
+
+---
 
 ## Java Concepts Demonstrated
-- OOP pillars: Encapsulation (private fields + getters/setters), Inheritance (Person → Student/Instructor), Abstraction (abstract Person), Polymorphism (base-type refs, overridden toString())
-- Access levels: private/protected/default/public where appropriate
-- Inheritance/constructors: use of `super` in subclasses
-- Immutability: Name value class with final fields and defensive copying
-- Nested classes: Course has a static nested DepartmentInfo and an inner Roster
-- Interfaces: StudentService et al.; Search/filter using functional interfaces (Predicate); Diamond problem via Alpha/Beta default methods with explicit override
-- Lambdas: Comparators and stream predicates
-- Anonymous inner class: simple callback demo in CLI
-- Enums: Semester, Grade (with fields/constructors and grade points)
-- Advanced: upcast/downcast + instanceof checks (with comments), method overriding & overloading, Builder pattern (Course.Builder, Transcript.Builder), Singleton (AppConfig, DataStore)
-- Exceptions: checked/unchecked, try/catch/multi-catch/finally, throw/throws; custom DuplicateEnrollmentException, MaxCreditLimitExceededException; assertions for invariants
-- File I/O (NIO.2): Path/Files check/delete/copy/move; Streams to process lines; backup via walk/copy; recursive directory size
-- Date/Time API: LocalDate, LocalDateTime for timestamps and folders
-- Core language: primitives/objects, operators, precedence (see comments), decisions (if/else/switch), loops (while/do-while/for/foreach), jump controls (break/continue + one labeled break), arrays & Arrays.sort/binarySearch, Strings (substring/split/join/equals/compareTo)
 
-## Evolution of Java (short bullets)
-- 1995: Java 1.0 (Write Once, Run Anywhere)
-- 1998–2006: Java 2 (J2SE/J2EE/J2ME), collections, Swing
-- 2004: Java 5 (generics, enums, annotations)
-- 2011: Java 7 (NIO.2)
-- 2014: Java 8 (lambdas, streams, date/time)
-- 2017+: 9–17 (modules, var, records, pattern matching progress)
-- LTS: 8, 11, 17, 21
+### Object-Oriented Programming
+- **Encapsulation**: Private fields with public getter/setter methods
+- **Inheritance**: Person → Student/Instructor hierarchy with `super` keyword usage
+- **Abstraction**: Abstract Person class defining common behavior
+- **Polymorphism**: Base-type references, overridden methods, runtime method dispatch
 
-## Java ME vs SE vs EE (summary)
-- Java ME: Embedded/mobile constrained devices; micro editions and profiles.
-- Java SE: Core standard edition; desktop/CLI apps, core APIs.
-- Java EE/Jakarta EE: Enterprise server-side (JPA, EJB, Servlets, CDI); runs on app servers.
+### Advanced OOP Features
+- **Access Modifiers**: Appropriate use of private/protected/default/public
+- **Immutability**: Name class with final fields and defensive copying
+- **Nested Classes**: Course contains static nested DepartmentInfo and inner Roster class
+- **Anonymous Classes**: Callback demonstration in CLI
 
-## JDK vs JRE vs JVM
-- JVM: Runtime engine executing bytecode (platform-specific implementation)
-- JRE: JVM + standard libraries for running apps (no compilers/tools)
-- JDK: JRE + developer tools (javac, jar, javadoc, etc.)
+### Interfaces & Functional Programming
+- **Interface Design**: Service layer interfaces with multiple implementations
+- **Functional Interfaces**: Predicate for search/filter operations
+- **Lambda Expressions**: Comparators and stream predicates
+- **Diamond Problem**: Explicit resolution with default methods
 
-Interaction: javac compiles source to bytecode -> JVM executes; JDK provides the compiler; JRE/JVM provide runtime.
+### Design Patterns
+- **Singleton Pattern**: AppConfig and DataStore for single-instance management
+- **Builder Pattern**: Course.Builder and Transcript.Builder for complex object construction
 
-## Windows: Install & Configure Java (steps)
-1. Download JDK 17+ for Windows (x64) from vendor (Oracle, Microsoft, Adoptium).
-2. Install and note path (e.g., C:\Program Files\Java\jdk-17).
-3. Set JAVA_HOME and PATH to include %JAVA_HOME%\bin.
-4. Verify: `java -version` and `javac -version`.
+### Enumerations
+- **Semester**: Academic term definitions
+- **Grade**: Grade values with fields, constructors, and grade point calculations
 
-Include your screenshots in screenshots/:
-- java -version
-- Eclipse project setup & run
-- Program running (menus)
-- Exports/Backups folder
+### Type System & Casting
+- **Upcasting/Downcasting**: Type conversions with instanceof checks
+- **Method Overriding**: Polymorphic behavior implementation
+- **Method Overloading**: Multiple method signatures
 
-## Using Eclipse IDE
-- File → New → Java Project → Project name: ccrm; set JRE to 17+
-- Add src/main/java to Build Path or configure as source folder
-- Create Run Configuration: Main class = edu.ccrm.cli.Main
-- Run and capture screenshots
+### Exception Handling
+- **Built-in Exceptions**: Checked and unchecked exception handling
+- **Custom Exceptions**: 
+  - DuplicateEnrollmentException
+  - MaxCreditLimitExceededException
+- **Exception Control**: try/catch/multi-catch/finally blocks, throw/throws keywords
+- **Assertions**: Runtime invariant checking
 
-## Assertions
-- Enable with: `java -ea -cp out edu.ccrm.cli.Main`
-- Invariants asserted: non-null IDs, credit bounds (1..6), etc.
+### Modern Java APIs
+- **File I/O (NIO.2)**: Path, Files, Streams for file operations
+- **Directory Operations**: walk(), copy(), move() with recursive processing
+- **Date/Time API**: LocalDate and LocalDateTime for timestamping
 
-## Usage (CLI quick reference)
-- Import data: choose Import/Export → Import Students/Courses
-- Manage Students/Courses: Add/List/Update/Deactivate
-- Enrollment: Enroll/Unenroll, Record marks, Compute GPA
-- Reports: GPA distribution, Top students
-- Backup: Export then Backup; show recursive size
+### Core Language Features
+- **Primitive & Reference Types**: Comprehensive usage
+- **Operators**: Arithmetic, logical, relational with precedence documentation
+- **Control Flow**: if/else/switch statements, ternary operator
+- **Loops**: while, do-while, for, enhanced for-each
+- **Jump Statements**: break, continue, labeled break
+- **Arrays**: Declaration, manipulation, Arrays.sort(), Arrays.binarySearch()
+- **Strings**: Manipulation methods (substring, split, join, equals, compareTo)
+- **Streams API**: Filtering, mapping, collecting operations
 
-## Mapping: syllabus topic → where
-- Encapsulation → edu.ccrm.domain.* (private fields + getters/setters)
-- Inheritance/Abstraction → Person → Student/Instructor
-- Polymorphism → Transcript printing and service interfaces
-- Singleton → edu.ccrm.config.AppConfig, DataStore
-- Builder → edu.ccrm.domain.Course.Builder, Transcript.Builder
-- Enums → edu.ccrm.domain.Grade/Semester
-- Exceptions → edu.ccrm.service.exceptions.* and try/catch in CLI
-- NIO.2 + Streams → edu.ccrm.io.* (import/export/backup)
-- Recursion → edu.ccrm.util.RecursionUtils
-- Lambdas/Streams → filtering/searching in services and reports
-- Arrays/Arrays.sort → demo in CLI reports
-- Assertions → scattered in domain/service constructors
+---
 
-## Screenshots folder
-Place your images under screenshots/ with suggested filenames:
-- screenshots/01-java-version.png
-- screenshots/02-eclipse-setup.png
-- screenshots/03-program-running.png
-- screenshots/04-exports-backups-structure.png
+## Java Platform Evolution
 
+### Key Milestones
+- **1995**: Java 1.0 – "Write Once, Run Anywhere" philosophy
+- **1998–2006**: Java 2 Platform (J2SE/J2EE/J2ME) – Collections Framework, Swing
+- **2004**: Java 5 – Generics, Enumerations, Annotations, Autoboxing
+- **2011**: Java 7 – NIO.2, try-with-resources, diamond operator
+- **2014**: Java 8 – Lambda expressions, Stream API, Date/Time API
+- **2017+**: Java 9–17 – Module system, var keyword, records, sealed classes
+
+### Long-Term Support (LTS) Versions
+Java 8, 11, 17, 21
+
+---
+
+## Java Editions Explained
+
+### Java ME (Micro Edition)
+- **Purpose**: Embedded and mobile devices with resource constraints
+- **Features**: Micro editions, profiles for specific device categories
+- **Use Cases**: IoT devices, feature phones, embedded systems
+
+### Java SE (Standard Edition)
+- **Purpose**: Core Java platform for general-purpose computing
+- **Features**: Complete JDK, standard libraries, desktop/CLI applications
+- **Use Cases**: Desktop applications, command-line tools, standalone programs
+
+### Java EE / Jakarta EE (Enterprise Edition)
+- **Purpose**: Enterprise-grade server-side applications
+- **Features**: JPA, EJB, Servlets, JSF, CDI, JAX-RS
+- **Use Cases**: Web applications, RESTful services, microservices
+- **Deployment**: Application servers (Tomcat, WildFly, WebLogic)
+
+---
+
+## JDK, JRE, and JVM
+
+### Component Breakdown
+
+**JVM (Java Virtual Machine)**
+- Runtime execution engine for Java bytecode
+- Platform-specific implementation
+- Memory management and garbage collection
+
+**JRE (Java Runtime Environment)**
+- JVM + Standard class libraries
+- Required to run Java applications
+- Does not include development tools
+
+**JDK (Java Development Kit)**
+- JRE + Development tools
+- Includes: javac (compiler), jar, javadoc, debugger
+- Required for Java development
+
+### Development Workflow
+1. Write Java source code (.java files)
+2. Compile with javac (JDK) → bytecode (.class files)
+3. Execute with java (JRE/JVM) → running application
+
+---
+
+## Windows Installation & Configuration
+
+### Installation Steps
+
+1. **Download JDK**
+   - Visit official vendor site (Oracle, Microsoft Build of OpenJDK, Adoptium)
+   - Download JDK 17 or higher for Windows (x64)
+
+2. **Install JDK**
+   - Run installer
+   - Note installation path (e.g., `C:\Program Files\Java\jdk-17`)
+
+3. **Configure Environment Variables**
+   - Open System Properties → Environment Variables
+   - Create `JAVA_HOME` variable pointing to JDK installation directory
+   - Add `%JAVA_HOME%\bin` to PATH variable
+
+4. **Verify Installation**
+   ```cmd
+   java -version
+   javac -version
+   ```
+
+---
+
+## Eclipse IDE Setup
+
+### Project Configuration
+
+1. **Create Project**
+   - File → New → Java Project
+   - Project name: `ccrm`
+   - Select JRE: JavaSE-17 or higher
+
+2. **Configure Source**
+   - Add `src/main/java` to build path
+   - Configure as source folder
+
+3. **Create Run Configuration**
+   - Run → Run Configurations
+   - Main class: `edu.ccrm.cli.Main`
+   - Apply and Run
+
+4. **Capture Screenshots**
+   - Java version output
+   - Eclipse project structure
+   - Running application menus
+   - Export/Backup folder structure
+
+---
+
+## CLI Usage Guide
+
+### Main Menu Options
+
+1. **Student Management**
+   - Add new students
+   - List all students
+   - Update student information
+   - Deactivate students
+
+2. **Course Management**
+   - Create courses
+   - List available courses
+   - Update course details
+
+3. **Enrollment & Grades**
+   - Enroll students in courses
+   - Unenroll students
+   - Record grades
+   - Calculate GPA
+
+4. **Reports**
+   - GPA distribution analysis
+   - Top students ranking
+
+5. **Import/Export**
+   - Import students from CSV
+   - Import courses from CSV
+   - Export current data
+
+6. **Backup Operations**
+   - Create timestamped backups
+   - Calculate recursive directory size
+
+---
+
+## Documentation & Screenshots
+
+### Required Screenshots
+
+Place screenshots in `screenshots/` directory:
+
+- `01-java-version.png` – Output of `java -version` and `javac -version`
+- `02-eclipse-setup.png` – Eclipse project structure and configuration
+- `03-program-running.png` – Application main menu and operations
+- `04-exports-backups-structure.png` – Generated export and backup folders
+
+---
+
+## Concept Implementation Map
+
+| Syllabus Topic | Implementation Location |
+|----------------|-------------------------|
+| Encapsulation | edu.ccrm.domain.* (private fields + accessors) |
+| Inheritance | Person → Student/Instructor hierarchy |
+| Abstraction | Abstract Person class |
+| Polymorphism | Service interfaces, transcript printing |
+| Singleton | AppConfig, DataStore |
+| Builder | Course.Builder, Transcript.Builder |
+| Enums | Grade, Semester |
+| Exceptions | edu.ccrm.service.exceptions.*, CLI error handling |
+| NIO.2 | edu.ccrm.io.* (file operations) |
+| Streams | Service filtering, report generation |
+| Recursion | RecursionUtils |
+| Lambdas | Comparators, predicates in services |
+| Arrays | Report generation with sorting |
+| Assertions | Domain/service constructors |
+
+---
 
 ## License
-Educational sample project.
+
+Educational demonstration project for learning Java concepts.
+
+---
+
+## Contributing
+
+This is an educational project. Feel free to fork and extend for learning purposes.
